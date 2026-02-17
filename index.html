@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>難読漢字クイズ - NANDOKU</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- スタート画面 -->
+        <div id="start-screen" class="screen active">
+            <h1 class="title">難読漢字クイズ</h1>
+            <p class="subtitle">NANDOKU</p>
+            <div class="description">
+                <p>読めないと思った漢字が読めた時の喜びを感じよう！</p>
+                <p>新しい漢字を学んで、知識を広げよう！</p>
+            </div>
+            <div class="difficulty-select">
+                <h3>難易度を選択</h3>
+                <button class="difficulty-btn" data-level="easy">初級 - 常用漢字</button>
+                <button class="difficulty-btn" data-level="medium">中級 - 準常用漢字</button>
+                <button class="difficulty-btn" data-level="hard">上級 - 難読漢字</button>
+                <button class="difficulty-btn" data-level="extreme">超難 - 激ムズ漢字</button>
+                <button class="difficulty-btn" data-level="chinese">中国語 - 簡体字の意味</button>
+            </div>
+            <div class="stats">
+                <p>学習した漢字: <span id="learned-count">0</span>文字</p>
+                <p>最高スコア: <span id="high-score">0</span>点</p>
+            </div>
+        </div>
+
+        <!-- クイズ画面 -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="progress">
+                    <span id="current-question">1</span> / <span id="total-questions">10</span>
+                </div>
+                <div class="score">スコア: <span id="score">0</span></div>
+                <div class="timer" id="timer">30</div>
+            </div>
+            <div class="kanji-display">
+                <div class="kanji-container">
+                    <span id="kanji" class="kanji-char">漢</span>
+                </div>
+                <div class="quiz-mode" id="quiz-mode">
+                    <span id="quiz-type-label">読み方を答えてください</span>
+                </div>
+                <div class="hint-area" id="hint-area">
+                    <button id="hint-btn" class="hint-btn">ヒントを見る (-5点)</button>
+                    <p id="hint-text" class="hint-text hidden"></p>
+                </div>
+            </div>
+            <div class="choices" id="choices">
+                <!-- 選択肢が動的に追加される -->
+            </div>
+            <div id="feedback" class="feedback hidden">
+                <p id="feedback-text"></p>
+            </div>
+        </div>
+
+        <!-- 結果画面 -->
+        <div id="result-screen" class="screen">
+            <h2>結果</h2>
+            <div class="result-stats">
+                <div class="result-item">
+                    <span class="result-label">スコア</span>
+                    <span id="final-score" class="result-value">0</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">正解数</span>
+                    <span id="correct-count" class="result-value">0/10</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">新しく学んだ漢字</span>
+                    <span id="new-learned" class="result-value">0</span>
+                </div>
+            </div>
+            <div class="learned-kanji" id="learned-kanji">
+                <h3>今回学んだ漢字</h3>
+                <div id="learned-list" class="learned-list">
+                    <!-- 学んだ漢字が表示される -->
+                </div>
+            </div>
+            <div class="result-actions">
+                <button id="retry-btn" class="action-btn">もう一度</button>
+                <button id="home-btn" class="action-btn secondary">ホームへ</button>
+            </div>
+        </div>
+
+        <!-- 学習履歴画面 -->
+        <div id="history-screen" class="screen">
+            <h2>学習履歴</h2>
+            <div class="history-stats">
+                <div class="history-item">
+                    <span>総学習漢字数</span>
+                    <span id="total-learned">0</span>
+                </div>
+                <div class="history-item">
+                    <span>総プレイ回数</span>
+                    <span id="total-plays">0</span>
+                </div>
+            </div>
+            <div class="kanji-collection">
+                <h3>習得した漢字コレクション</h3>
+                <div id="kanji-collection" class="collection-grid">
+                    <!-- 習得した漢字が表示される -->
+                </div>
+            </div>
+            <button id="back-btn" class="action-btn">戻る</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

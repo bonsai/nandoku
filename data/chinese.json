@@ -1,0 +1,182 @@
+[
+    {
+        "kanji": "龙",
+        "reading": "りゅう",
+        "chineseReading": "lóng",
+        "meaning": "竜（日本の「龍」の簡体字）",
+        "hint": "神聖な生き物",
+        "example": "龙是中国文化的象征。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "国",
+        "reading": "こく",
+        "chineseReading": "guó",
+        "meaning": "国（日本と同じ漢字だが、簡体字としても使用）",
+        "hint": "国家を表す",
+        "example": "中国是一个大国。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "爱",
+        "reading": "あい",
+        "chineseReading": "ài",
+        "meaning": "愛（日本の「愛」の簡体字）",
+        "hint": "感情の一つ",
+        "example": "我爱我的家人。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "学",
+        "reading": "がく",
+        "chineseReading": "xué",
+        "meaning": "学ぶ（日本と同じ漢字）",
+        "hint": "教育に関連",
+        "example": "学习使人进步。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "电",
+        "reading": "でん",
+        "chineseReading": "diàn",
+        "meaning": "電気（日本の「電」の簡体字）",
+        "hint": "エネルギー",
+        "example": "电灯很亮。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "门",
+        "reading": "もん",
+        "chineseReading": "mén",
+        "meaning": "門（日本の「門」の簡体字）",
+        "hint": "建物の入り口",
+        "example": "请关门。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "书",
+        "reading": "しょ",
+        "chineseReading": "shū",
+        "meaning": "書物（日本の「書」の簡体字）",
+        "hint": "読むもの",
+        "example": "这本书很有趣。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "飞",
+        "reading": "ひ",
+        "chineseReading": "fēi",
+        "meaning": "飛ぶ（日本の「飛」の簡体字）",
+        "hint": "空を移動する",
+        "example": "鸟儿在天上飞。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "马",
+        "reading": "ば",
+        "chineseReading": "mǎ",
+        "meaning": "馬（日本の「馬」の簡体字）",
+        "hint": "乗り物として使われる動物",
+        "example": "马跑得很快。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "鸟",
+        "reading": "ちょう",
+        "chineseReading": "niǎo",
+        "meaning": "鳥（日本の「鳥」の簡体字）",
+        "hint": "空を飛ぶ動物",
+        "example": "小鸟在唱歌。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "鱼",
+        "reading": "ぎょ",
+        "chineseReading": "yú",
+        "meaning": "魚（日本の「魚」の簡体字）",
+        "hint": "水の中に住む動物",
+        "example": "鱼在水里游。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "车",
+        "reading": "しゃ",
+        "chineseReading": "chē",
+        "meaning": "車（日本の「車」の簡体字）",
+        "hint": "移動手段",
+        "example": "汽车很快。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "钱",
+        "reading": "せん",
+        "chineseReading": "qián",
+        "meaning": "お金（日本の「錢」の簡体字）",
+        "hint": "通貨",
+        "example": "钱不是万能的。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "饭",
+        "reading": "はん",
+        "chineseReading": "fàn",
+        "meaning": "ご飯（日本の「飯」の簡体字）",
+        "hint": "食べ物",
+        "example": "吃饭时间到了。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "见",
+        "reading": "けん",
+        "chineseReading": "jiàn",
+        "meaning": "見る（日本の「見」の簡体字）",
+        "hint": "視覚",
+        "example": "我看见了一只猫。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "时",
+        "reading": "じ",
+        "chineseReading": "shí",
+        "meaning": "時間（日本の「時」の簡体字）",
+        "hint": "時計に関連",
+        "example": "时间就是金钱。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "气",
+        "reading": "き",
+        "chineseReading": "qì",
+        "meaning": "気・空気（日本の「氣」の簡体字）",
+        "hint": "呼吸に関連",
+        "example": "空气很新鲜。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "语",
+        "reading": "ご",
+        "chineseReading": "yǔ",
+        "meaning": "言葉・言語（日本の「語」の簡体字）",
+        "hint": "コミュニケーション",
+        "example": "学习语言很有趣。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "头",
+        "reading": "とう",
+        "chineseReading": "tóu",
+        "meaning": "頭（日本の「頭」の簡体字）",
+        "hint": "体の一部",
+        "example": "他摇了摇头。",
+        "quizType": "meaning"
+    },
+    {
+        "kanji": "风",
+        "reading": "ふう",
+        "chineseReading": "fēng",
+        "meaning": "風（日本の「風」の簡体字）",
+        "hint": "自然現象",
+        "example": "风很大。",
+        "quizType": "meaning"
+    }
+]

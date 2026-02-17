@@ -1,0 +1,122 @@
+[
+    {
+        "kanji": "土産",
+        "reading": "みやげ",
+        "readings": ["どさん"],
+        "meaning": "旅行先で買った贈り物",
+        "hint": "「み」で始まります",
+        "example": "お土産を買う。"
+    },
+    {
+        "kanji": "為替",
+        "reading": "かわせ",
+        "readings": [],
+        "meaning": "金銭の送金方法",
+        "hint": "「か」で始まります",
+        "example": "為替レートが変動する。"
+    },
+    {
+        "kanji": "吹雪",
+        "reading": "ふぶき",
+        "readings": [],
+        "meaning": "激しく吹く雪",
+        "hint": "「ふ」で始まります",
+        "example": "吹雪で電車が止まる。"
+    },
+    {
+        "kanji": "時雨",
+        "reading": "しぐれ",
+        "readings": [],
+        "meaning": "秋から冬にかけて降るにわか雨",
+        "hint": "「し」で始まります",
+        "example": "時雨が降る。"
+    },
+    {
+        "kanji": "梅雨",
+        "reading": "つゆ",
+        "readings": ["ばいう"],
+        "meaning": "6月から7月にかけての雨季",
+        "hint": "「つ」で始まります",
+        "example": "梅雨入りする。"
+    },
+    {
+        "kanji": "日傘",
+        "reading": "ひがさ",
+        "readings": [],
+        "meaning": "日よけの傘",
+        "hint": "「ひ」で始まります",
+        "example": "日傘をさす。"
+    },
+    {
+        "kanji": "浴衣",
+        "reading": "ゆかた",
+        "readings": [],
+        "meaning": "夏に着る薄手の着物",
+        "hint": "「ゆ」で始まります",
+        "example": "浴衣を着る。"
+    },
+    {
+        "kanji": "足跡",
+        "reading": "あしあと",
+        "readings": ["そくせき"],
+        "meaning": "歩いた跡",
+        "hint": "「あ」で始まります",
+        "example": "足跡が残る。"
+    },
+    {
+        "kanji": "心臓",
+        "reading": "しんぞう",
+        "readings": [],
+        "meaning": "血液を循環させる臓器",
+        "hint": "「し」で始まります",
+        "example": "心臓がドキドキする。"
+    },
+    {
+        "kanji": "肺",
+        "reading": "はい",
+        "readings": [],
+        "meaning": "呼吸をする臓器",
+        "hint": "「は」で始まります",
+        "example": "肺呼吸をする。"
+    },
+    {
+        "kanji": "胃",
+        "reading": "い",
+        "readings": [],
+        "meaning": "消化する臓器",
+        "hint": "「い」です",
+        "example": "胃が痛い。"
+    },
+    {
+        "kanji": "腸",
+        "reading": "ちょう",
+        "readings": [],
+        "meaning": "消化管の一部",
+        "hint": "「ちょう」です",
+        "example": "腸内環境を整える。"
+    },
+    {
+        "kanji": "肝臓",
+        "reading": "きんぞう",
+        "readings": [],
+        "meaning": "解毒・代謝をする臓器",
+        "hint": "「き」で始まります",
+        "example": "肝臓を休める。"
+    },
+    {
+        "kanji": "兄弟",
+        "reading": "きょうだい",
+        "readings": ["けいてい"],
+        "meaning": "同じ親から生まれた人たち",
+        "hint": "「き」で始まります",
+        "example": "兄弟げんかをする。"
+    },
+    {
+        "kanji": "姉妹",
+        "reading": "しまい",
+        "readings": ["しまい"],
+        "meaning": "姉と妹",
+        "hint": "「し」で始まります",
+        "example": "姉妹で仲が良い。"
+    }
+]

@@ -1,0 +1,543 @@
+// 難読漢字クイズゲーム - メインロジック
+
+class NANDOKUGame {
+    constructor() {
+        this.currentScreen = 'start';
+        this.difficulty = 'easy';
+        this.currentQuestion = 0;
+        this.totalQuestions = 10;
+        this.score = 0;
+        this.correctCount = 0;
+        this.timeLeft = 30;
+        this.timer = null;
+        this.currentKanji = null;
+        this.questions = [];
+        this.learnedKanji = [];
+        this.hintUsed = false;
+        
+        // ローカルストレージからデータを読み込み
+        this.loadProgress();
+        
+        // イベントリスナーを設定
+        this.initEventListeners();
+        
+        // 統計を更新
+        this.updateStats();
+    }
+    
+    // イベントリスナーの初期化
+    initEventListeners() {
+        // 難易度選択ボタン
+        document.querySelectorAll('.difficulty-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                this.difficulty = e.target.dataset.level;
+                this.startGame();
+            });
+        });
+        
+        // 回答送信
+        document.getElementById('submit-btn').addEventListener('click', () => {
+            this.checkAnswer();
+        });
+        
+        // Enterキーで回答
+        document.getElementById('answer-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                this.checkAnswer();
+            }
+        });
+        
+        // ヒントボタン
+        document.getElementById('hint-btn').addEventListener('click', () => {
+            this.showHint();
+        });
+        
+        // 選択肢クリック
+        document.getElementById('choices').addEventListener('click', (e) => {
+            if (e.target.classList.contains('choice-btn')) {
+                document.getElementById('answer-input').value = e.target.textContent;
+                this.checkAnswer();
+            }
+        });
+        
+        // 結果画面ボタン
+        document.getElementById('retry-btn').addEventListener('click', () => {
+            this.startGame();
+        });
+        
+        document.getElementById('home-btn').addEventListener('click', () => {
+            this.showScreen('start');
+        });
+        
+        // 履歴画面
+        document.getElementById('back-btn').addEventListener('click', () => {
+            this.showScreen('start');
+        });
+    }
+    
+    // 画面切り替え
+    showScreen(screenName) {
+        document.querySelectorAll('.screen').forEach(screen => {
+            screen.classList.remove('active');
+        });
+        document.getElementById(`${screenName}-screen`).classList.add('active');
+        this.currentScreen = screenName;
+        
+        if (screenName === 'start') {
+            this.updateStats();
+        }
+    }
+    
+    // ゲーム開始
+    startGame() {
+        this.currentQuestion = 0;
+        this.score = 0;
+        this.correctCount = 0;
+        this.learnedKanji = [];
+        this.questions = [];
+        
+        // データ読み込み
+        this.loadData().then(() => {
+            this.showScreen('quiz');
+            this.showQuestion();
+        });
+    }
+    
+    // データ読み込み
+    async loadData() {
+        try {
+            const response = await fetch(`data/${this.difficulty}.json`);
+            if (!response.ok) throw new Error('Failed to fetch data');
+            this.questions = await response.json();
+            
+            // 問題数を調整
+            if (this.questions.length < this.totalQuestions) {
+                this.totalQuestions = this.questions.length;
+            }
+            
+            // シャッフル
+            this.questions.sort(() => Math.random() - 0.5);
+            
+        } catch (error) {
+            console.error('Error loading data:', error);
+            // フォールバックデータ
+            this.questions = this.generateFallbackData();
+        }
+    }
+    
+    // フォールバックデータ生成
+    generateFallbackData() {
+        const fallback = {
+            easy: [
+                { kanji: '明日', reading: 'あした', meaning: '今日の次の日', hint: '「あ」で始まります', example: '明日は晴れるでしょう。' },
+                { kanji: '大人', reading: 'おとな', meaning: '成長した人', hint: '「お」で始まります', example: '大人の階段を登る。' },
+                { kanji: '時計', reading: 'とけい', meaning: '時刻を示す器具', hint: '「と」で始まります', example: '時計を見て時間を確認する。' }
+            ],
+            medium: [
+                { kanji: '土産', reading: 'みやげ', meaning: '旅行先で買った贈り物', hint: '「み」で始まります', example: 'お土産を買う。' },
+                { kanji: '為替', reading: 'かわせ', meaning: '金銭の送金方法', hint: '「か」で始まります', example: '為替レートが変動する。' },
+                { kanji: '吹雪', reading: 'ふぶき', meaning: '激しく吹く雪', hint: '「ふ」で始まります', example: '吹雪で電車が止まる。' }
+            ],
+            hard: [
+                { kanji: '躊躇', reading: 'ちゅうちょ', meaning: '迷って進まないこと', hint: '「ちゅ」で始まります', example: '躊躇なく答える。' },
+                { kanji: '蜿蜒', reading: 'えんえん', meaning: '長く続く様子', hint: '「え」で始まります', example: '山脈が蜿蜒と続く。' },
+                { kanji: '魑魅魍魎', reading: 'ちみもうりょう', meaning: '様々な化け物', hint: '「ち」で始まります', example: '魑魅魍魎が跋扈する。' }
+            ],
+            extreme: [
+                { kanji: '魑魅魍魎', reading: 'ちみもうりょう', meaning: '様々な化け物', hint: '「ち」で始まります', example: '魑魅魍魎が跋扈する。' },
+                { kanji: '波瀾万丈', reading: 'はらんばんじょう', meaning: '変化に富んでいること', hint: '「は」で始まります', example: '波瀾万丈の人生。' },
+                { kanji: '一攫千金', reading: 'いっかくせんきん', meaning: '一度に大金を得ること', hint: '「い」で始まります', example: '一攫千金を狙う。' }
+            ],
+            chinese: [
+                { kanji: '龙', reading: 'りゅう', chineseReading: 'lóng', meaning: '竜', hint: '神聖な生き物', example: '龙是中国文化的象征。', quizType: 'meaning' },
+                { kanji: '国', reading: 'こく', chineseReading: 'guó', meaning: '国', hint: '国家を表す', example: '中国是一个大国。', quizType: 'meaning' },
+                { kanji: '爱', reading: 'あい', chineseReading: 'ài', meaning: '愛', hint: '感情の一つ', example: '我爱我的家人。', quizType: 'meaning' }
+            ]
+        };
+        
+        return fallback[this.difficulty] || fallback.easy;
+    }
+    
+    // 問題表示
+    showQuestion() {
+        this.currentKanji = this.questions[this.currentQuestion];
+        this.hintUsed = false;
+        this.timeLeft = this.getTimeLimit();
+        
+        // UI更新
+        document.getElementById('current-question').textContent = this.currentQuestion + 1;
+        document.getElementById('total-questions').textContent = this.totalQuestions;
+        document.getElementById('score').textContent = this.score;
+        document.getElementById('kanji').textContent = this.currentKanji.kanji;
+        document.getElementById('answer-input').value = '';
+        document.getElementById('answer-input').focus();
+        
+        // クイズモード表示
+        const quizTypeLabel = document.getElementById('quiz-type-label');
+        if (this.currentKanji.quizType === 'meaning') {
+            quizTypeLabel.textContent = '意味を答えてください';
+        } else {
+            quizTypeLabel.textContent = '読み方を答えてください';
+        }
+        
+        // ヒントリセット
+        document.getElementById('hint-text').classList.add('hidden');
+        document.getElementById('hint-btn').classList.remove('hidden');
+        
+        // フィードバック非表示
+        document.getElementById('feedback').classList.add('hidden');
+        
+        // 選択肢生成
+        this.generateChoices();
+        
+        // 手書き風エフェクト適用
+        this.applyHandwrittenEffect();
+        
+        // タイマー開始
+        this.startTimer();
+    }
+    
+    // 難易度別タイムリミット
+    getTimeLimit() {
+        const limits = {
+            easy: 30,
+            medium: 25,
+            hard: 20,
+            extreme: 15,
+            chinese: 25
+        };
+        return limits[this.difficulty];
+    }
+    
+    // 選択肢生成
+    generateChoices() {
+        const choicesContainer = document.getElementById('choices');
+        choicesContainer.innerHTML = '';
+        
+        // 正解を含める
+        let correctAnswer;
+        if (this.currentKanji.quizType === 'meaning') {
+            correctAnswer = this.currentKanji.meaning;
+        } else {
+            correctAnswer = this.currentKanji.reading;
+        }
+        
+        const choices = [correctAnswer];
+        
+        // 同じ難易度からダミー選択肢を追加
+        const data = this.questions.filter(q => q.kanji !== this.currentKanji.kanji);
+        const otherAnswers = data
+            .map(q => q.quizType === 'meaning' ? q.meaning : q.reading)
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 3);
+        
+        choices.push(...otherAnswers);
+        
+        // シャッフル
+        choices.sort(() => Math.random() - 0.5);
+        
+        // 選択肢ボタン生成
+        choices.forEach(choice => {
+            const btn = document.createElement('button');
+            btn.className = 'choice-btn';
+            btn.textContent = choice;
+            choicesContainer.appendChild(btn);
+        });
+    }
+    
+    // 手書き風エフェクト
+    applyHandwrittenEffect() {
+        const kanjiElement = document.getElementById('kanji');
+        
+        // ランダムな変形を適用
+        const rotate = (Math.random() - 0.5) * 10;
+        const scaleX = 0.9 + Math.random() * 0.2;
+        const scaleY = 0.9 + Math.random() * 0.2;
+        
+        kanjiElement.style.transform = `rotate(${rotate}deg) scaleX(${scaleX}) scaleY(${scaleY})`;
+        
+        // ランダムに「汚れ」エフェクトを追加
+        if (Math.random() > 0.5) {
+            kanjiElement.style.filter = 'blur(0.5px)';
+        } else {
+            kanjiElement.style.filter = 'none';
+        }
+    }
+    
+    // タイマー開始
+    startTimer() {
+        this.stopTimer();
+        const timerElement = document.getElementById('timer');
+        timerElement.textContent = this.timeLeft;
+        timerElement.classList.remove('warning');
+        
+        this.timer = setInterval(() => {
+            this.timeLeft--;
+            timerElement.textContent = this.timeLeft;
+            
+            if (this.timeLeft <= 5) {
+                timerElement.classList.add('warning');
+            }
+            
+            if (this.timeLeft <= 0) {
+                this.timeUp();
+            }
+        }, 1000);
+    }
+    
+    // タイマー停止
+    stopTimer() {
+        if (this.timer) {
+            clearInterval(this.timer);
+            this.timer = null;
+        }
+    }
+    
+    // 時間切れ
+    timeUp() {
+        this.stopTimer();
+        this.showFeedback(false, '時間切れ...');
+        setTimeout(() => this.nextQuestion(), 2000);
+    }
+    
+    // ヒント表示
+    showHint() {
+        if (!this.hintUsed) {
+            this.hintUsed = true;
+            this.score = Math.max(0, this.score - 5);
+            document.getElementById('score').textContent = this.score;
+            
+            const hintText = document.getElementById('hint-text');
+            hintText.textContent = this.currentKanji.hint;
+            hintText.classList.remove('hidden');
+            document.getElementById('hint-btn').classList.add('hidden');
+        }
+    }
+    
+    // 回答チェック
+    checkAnswer() {
+        const answer = document.getElementById('answer-input').value.trim();
+        
+        if (!answer) return;
+        
+        this.stopTimer();
+        
+        // 正解判定
+        let isCorrect = false;
+        if (this.currentKanji.quizType === 'meaning') {
+            isCorrect = answer === this.currentKanji.meaning;
+        } else {
+            isCorrect = this.checkReading(answer, this.currentKanji.reading);
+        }
+        
+        if (isCorrect) {
+            this.correctCount++;
+            const points = this.calculatePoints();
+            this.score += points;
+            document.getElementById('score').textContent = this.score;
+            
+            // 学習漢字に追加
+            if (!this.isAlreadyLearned(this.currentKanji.kanji)) {
+                this.learnedKanji.push(this.currentKanji);
+            }
+            
+            this.showFeedback(true, `正解！ +${points}点`);
+        } else {
+            this.showFeedback(false, `不正解... 正解は「${this.currentKanji.meaning || this.currentKanji.reading}」`);
+        }
+        
+        setTimeout(() => this.nextQuestion(), 2500);
+    }
+    
+    // 読み方チェック（ひらがな・カタカナ対応）
+    checkReading(answer, correct) {
+        const hiraganaAnswer = this.toHiragana(answer);
+        const hiraganaCorrect = this.toHiragana(correct);
+        return hiraganaAnswer === hiraganaCorrect;
+    }
+    
+    // カタカナをひらがなに変換
+    toHiragana(str) {
+        return str.replace(/[\u30a1-\u30f6]/g, function(match) {
+            const chr = match.charCodeAt(0) - 0x60;
+            return String.fromCharCode(chr);
+        });
+    }
+    
+    // ポイント計算
+    calculatePoints() {
+        let basePoints = {
+            easy: 10,
+            medium: 15,
+            hard: 20,
+            extreme: 30,
+            chinese: 25
+        }[this.difficulty];
+        
+        // 時間ボーナス
+        const timeBonus = Math.floor(this.timeLeft / 5);
+        
+        // ヒント使用ペナルティ
+        const hintPenalty = this.hintUsed ? 5 : 0;
+        
+        return Math.max(1, basePoints + timeBonus - hintPenalty);
+    }
+    
+    // 既習漢字チェック
+    isAlreadyLearned(kanji) {
+        const saved = JSON.parse(localStorage.getItem('nandoku_learned') || '[]');
+        return saved.some(k => k.kanji === kanji);
+    }
+    
+    // フィードバック表示
+    showFeedback(isCorrect, message) {
+        const feedback = document.getElementById('feedback');
+        const feedbackText = document.getElementById('feedback-text');
+        
+        feedback.classList.remove('hidden', 'correct', 'wrong');
+        feedback.classList.add(isCorrect ? 'correct' : 'wrong');
+        
+        feedbackText.textContent = message;
+        
+        // 漢字情報を表示
+        if (!isCorrect || true) { // 常に情報を表示
+            const infoHtml = `
+                <div class="kanji-info">
+                    <p><strong>${this.currentKanji.kanji}</strong> - ${this.currentKanji.reading}</p>
+                    <p>意味: ${this.currentKanji.meaning}</p>
+                    <p>例文: ${this.currentKanji.example}</p>
+                    <!-- 中国語圏の漢字の場合 -->
+                    ${this.currentKanji.chineseReading ? `<p>中国語読み: ${this.currentKanji.chineseReading}</p>` : ''}
+                </div>
+            `;
+            feedback.innerHTML = `<p id="feedback-text">${message}</p>${infoHtml}`;
+        }
+    }
+    
+    // 次の問題へ
+    nextQuestion() {
+        this.currentQuestion++;
+        
+        if (this.currentQuestion >= this.totalQuestions) {
+            this.endGame();
+        } else {
+            this.showQuestion();
+        }
+    }
+    
+    // ゲーム終了
+    endGame() {
+        this.stopTimer();
+        this.saveProgress();
+        this.showResult();
+    }
+    
+    // 結果表示
+    showResult() {
+        this.showScreen('result');
+        
+        document.getElementById('final-score').textContent = this.score;
+        document.getElementById('correct-count').textContent = `${this.correctCount}/${this.totalQuestions}`;
+        document.getElementById('new-learned').textContent = this.learnedKanji.length;
+        
+        // 学んだ漢字リスト
+        const learnedList = document.getElementById('learned-list');
+        learnedList.innerHTML = '';
+        
+        this.learnedKanji.forEach(kanji => {
+            const item = document.createElement('div');
+            item.className = 'learned-item';
+            item.innerHTML = `
+                <span class="kanji">${kanji.kanji}</span>
+                <span class="reading">${kanji.reading}</span>
+            `;
+            item.addEventListener('click', () => this.showKanjiDetail(kanji));
+            learnedList.appendChild(item);
+        });
+        
+        if (this.learnedKanji.length === 0) {
+            learnedList.innerHTML = '<p style="color: #888;">新しい漢字はありませんでした</p>';
+        }
+    }
+    
+    // 漢字詳細表示
+    showKanjiDetail(kanji) {
+        // モーダルで詳細表示
+        const modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <div class="modal-kanji">${kanji.kanji}</div>
+                <div class="modal-reading">${kanji.reading}</div>
+                <div class="modal-meaning">${kanji.meaning}</div>
+                <p style="color: #888; margin-bottom: 15px;">例: ${kanji.example}</p>
+                <!-- 中国語圏の漢字の場合 -->
+                ${kanji.chineseReading ? `<p style="color: #888;">中国語読み: ${kanji.chineseReading}</p>` : ''}
+                <button class="modal-close">閉じる</button>
+            </div>
+        `;
+        
+        modal.querySelector('.modal-close').addEventListener('click', () => {
+            modal.remove();
+        });
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.remove();
+            }
+        });
+        
+        document.body.appendChild(modal);
+    }
+    
+    // 進捗保存
+    saveProgress() {
+        // 学習漢字を保存
+        let saved = JSON.parse(localStorage.getItem('nandoku_learned') || '[]');
+        
+        this.learnedKanji.forEach(kanji => {
+            if (!saved.some(k => k.kanji === kanji.kanji)) {
+                saved.push({
+                    kanji: kanji.kanji,
+                    reading: kanji.reading,
+                    chineseReading: kanji.chineseReading,
+                    meaning: kanji.meaning,
+                    example: kanji.example,
+                    quizType: kanji.quizType,
+                    learnedAt: new Date().toISOString()
+                });
+            }
+        });
+        
+        localStorage.setItem('nandoku_learned', JSON.stringify(saved));
+        
+        // プレイ回数を更新
+        const plays = parseInt(localStorage.getItem('nandoku_plays') || '0') + 1;
+        localStorage.setItem('nandoku_plays', plays.toString());
+        
+        // ハイスコアを更新
+        const highScore = parseInt(localStorage.getItem('nandoku_highscore') || '0');
+        if (this.score > highScore) {
+            localStorage.setItem('nandoku_highscore', this.score.toString());
+        }
+    }
+    
+    // 進捗読み込み
+    loadProgress() {
+        // 必要に応じて実装
+    }
+    
+    // 統計更新
+    updateStats() {
+        const learned = JSON.parse(localStorage.getItem('nandoku_learned') || '[]');
+        const highScore = localStorage.getItem('nandoku_highscore') || '0';
+        
+        document.getElementById('learned-count').textContent = learned.length;
+        document.getElementById('high-score').textContent = highScore;
+    }
+}
+
+// ゲーム初期化
+document.addEventListener('DOMContentLoaded', () => {
+    window.game = new NANDOKUGame();
+});

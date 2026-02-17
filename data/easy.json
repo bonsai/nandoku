@@ -1,0 +1,122 @@
+[
+    {
+        "kanji": "明日",
+        "reading": "あした",
+        "readings": ["あす", "みょうにち"],
+        "meaning": "今日の次の日",
+        "hint": "「あ」で始まります",
+        "example": "明日は晴れるでしょう。"
+    },
+    {
+        "kanji": "大人",
+        "reading": "おとな",
+        "readings": ["だいじん"],
+        "meaning": "成長した人、成年",
+        "hint": "「お」で始まります",
+        "example": "大人の階段を登る。"
+    },
+    {
+        "kanji": "時計",
+        "reading": "とけい",
+        "readings": [],
+        "meaning": "時刻を示す器具",
+        "hint": "「と」で始まります",
+        "example": "時計を見て時間を確認する。"
+    },
+    {
+        "kanji": "友達",
+        "reading": "ともだち",
+        "readings": [],
+        "meaning": "親しい人",
+        "hint": "「と」で始まります",
+        "example": "友達と遊ぶ。"
+    },
+    {
+        "kanji": "出口",
+        "reading": "でぐち",
+        "readings": [],
+        "meaning": "出るための口",
+        "hint": "「で」で始まります",
+        "example": "出口はあちらです。"
+    },
+    {
+        "kanji": "入口",
+        "reading": "いりぐち",
+        "readings": [],
+        "meaning": "入るための口",
+        "hint": "「い」で始まります",
+        "example": "入口はこちらです。"
+    },
+    {
+        "kanji": "田舎",
+        "reading": "いなか",
+        "readings": [],
+        "meaning": "都市から離れた地方",
+        "hint": "「い」で始まります",
+        "example": "田舎に帰省する。"
+    },
+    {
+        "kanji": "靴下",
+        "reading": "くつした",
+        "readings": [],
+        "meaning": "足に履く下着",
+        "hint": "「く」で始まります",
+        "example": "靴下を履く。"
+    },
+    {
+        "kanji": "手紙",
+        "reading": "てがみ",
+        "readings": [],
+        "meaning": "手書きの手紙",
+        "hint": "「て」で始まります",
+        "example": "手紙を書く。"
+    },
+    {
+        "kanji": "帽子",
+        "reading": "ぼうし",
+        "readings": [],
+        "meaning": "頭にかぶるもの",
+        "hint": "「ぼ」で始まります",
+        "example": "帽子をかぶる。"
+    },
+    {
+        "kanji": "眼鏡",
+        "reading": "めがね",
+        "readings": [],
+        "meaning": "視力を補正する道具",
+        "hint": "「め」で始まります",
+        "example": "眼鏡をかける。"
+    },
+    {
+        "kanji": "果物",
+        "reading": "くだもの",
+        "readings": [],
+        "meaning": "木になる食用の実",
+        "hint": "「く」で始まります",
+        "example": "果物を食べる。"
+    },
+    {
+        "kanji": "料理",
+        "reading": "りょうり",
+        "readings": [],
+        "meaning": "食物を調理すること",
+        "hint": "「り」で始まります",
+        "example": "料理を作る。"
+    },
+    {
+        "kanji": "掃除",
+        "reading": "そうじ",
+        "readings": [],
+        "meaning": "きれいにすること",
+        "hint": "「そ」で始まります",
+        "example": "部屋を掃除する。"
+    },
+    {
+        "kanji": "洗濯",
+        "reading": "せんたく",
+        "readings": [],
+        "meaning": "衣服を洗うこと",
+        "hint": "「せ」で始まります",
+        "example": "洗濯をする。"
+    }
+]

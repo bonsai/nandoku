@@ -1,0 +1,122 @@
+[
+    {
+        "kanji": "躊躇",
+        "reading": "ちゅうちょ",
+        "readings": [],
+        "meaning": "迷って進まないこと",
+        "hint": "「ちゅ」で始まります",
+        "example": "躊躇なく答える。"
+    },
+    {
+        "kanji": "蜿蜒",
+        "reading": "えんえん",
+        "readings": [],
+        "meaning": "長く続く様子",
+        "hint": "「え」で始まります",
+        "example": "山脈が蜿蜒と続く。"
+    },
+    {
+        "kanji": "魑魅魍魎",
+        "reading": "ちみもうりょう",
+        "readings": [],
+        "meaning": "様々な化け物、悪人",
+        "hint": "「ち」で始まります",
+        "example": "魑魅魍魎が跋扈する。"
+    },
+    {
+        "kanji": "阿諛",
+        "reading": "あゆ",
+        "readings": [],
+        "meaning": "おべっかを使うこと",
+        "hint": "「あ」で始まります",
+        "example": "阿諛追従する。"
+    },
+    {
+        "kanji": "饗宴",
+        "reading": "きょうえん",
+        "readings": [],
+        "meaning": "盛大な宴",
+        "hint": "「き」で始まります",
+        "example": "饗宴が開かれる。"
+    },
+    {
+        "kanji": "躑躅",
+        "reading": "つつじ",
+        "readings": ["てきちょく"],
+        "meaning": "ツツジ（花の名前）",
+        "hint": "「つ」で始まります",
+        "example": "躑躅が咲く。"
+    },
+    {
+        "kanji": "杜撰",
+        "reading": "ずさん",
+        "readings": [],
+        "meaning": "いい加減なこと",
+        "hint": "「ず」で始まります",
+        "example": "杜撰な仕事ぶり。"
+    },
+    {
+        "kanji": "愕然",
+        "reading": "がくぜん",
+        "readings": [],
+        "meaning": "驚きあきれること",
+        "hint": "「が」で始まります",
+        "example": "愕然とする。"
+    },
+    {
+        "kanji": "憧憬",
+        "reading": "どうけい",
+        "readings": ["しょうけい"],
+        "meaning": "あこがれること",
+        "hint": "「ど」で始まります",
+        "example": "憧憬の念を抱く。"
+    },
+    {
+        "kanji": "躍如",
+        "reading": "やくじょ",
+        "readings": [],
+        "meaning": "生き生きとしている様子",
+        "hint": "「や」で始まります",
+        "example": "躍如たる描写。"
+    },
+    {
+        "kanji": "璀璨",
+        "reading": "さんさん",
+        "readings": [],
+        "meaning": "きらきらと輝く様子",
+        "hint": "「さ」で始まります",
+        "example": "璀璨たる星空。"
+    },
+    {
+        "kanji": "玲瓏",
+        "reading": "れいろう",
+        "readings": [],
+        "meaning": "美しく澄んでいる様子",
+        "hint": "「れ」で始まります",
+        "example": "玲瓏たる月。"
+    },
+    {
+        "kanji": "颯爽",
+        "reading": "さっそう",
+        "readings": [],
+        "meaning": "さわやかで立派な様子",
+        "hint": "「さ」で始まります",
+        "example": "颯爽と現れる。"
+    },
+    {
+        "kanji": "淋漓",
+        "reading": "りんり",
+        "readings": [],
+        "meaning": "したたる様子",
+        "hint": "「り」で始まります",
+        "example": "汗が淋漓と流れる。"
+    },
+    {
+        "kanji": "恍惚",
+        "reading": "こうこつ",
+        "readings": [],
+        "meaning": "うっとりすること",
+        "hint": "「こ」で始まります",
+        "example": "恍惚とした表情。"
+    }
+]
