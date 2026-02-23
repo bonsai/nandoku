@@ -316,6 +316,11 @@ body {
     color: #fff;
     cursor: pointer;
     transition: all 0.3s;
+    display: block !important;
+    width: 100%;
+    min-height: 60px;
+    text-align: center;
+    word-wrap: break-word;
 }
 
 .choice-btn:hover {
@@ -647,7 +652,11 @@ body {
     }
     
     .choices {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        max-width: 400px;
+        margin: 0 auto;
+        display: grid !important;
     }
     
     .result-stats {

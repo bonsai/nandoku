@@ -86,6 +86,14 @@ class NANDOKUGame {
         if (screenName === 'start') {
             this.updateStats();
         }
+        
+        // クイズ画面の場合、選択肢を確実に表示
+        if (screenName === 'quiz') {
+            const choicesContainer = document.getElementById('choices');
+            if (choicesContainer) {
+                choicesContainer.style.display = 'grid';
+            }
+        }
     }
     
     // ゲーム開始
@@ -212,7 +220,10 @@ class NANDOKUGame {
     // 選択肢生成
     generateChoices() {
         const choicesContainer = document.getElementById('choices');
+        
+        // コンテナをクリアして表示
         choicesContainer.innerHTML = '';
+        choicesContainer.style.display = 'grid';
         
         // 正解を含める
         let correctAnswer;
@@ -241,8 +252,11 @@ class NANDOKUGame {
             const btn = document.createElement('button');
             btn.className = 'choice-btn';
             btn.textContent = choice;
+            btn.style.display = 'block';
             choicesContainer.appendChild(btn);
         });
+        
+        console.log('選択肢生成完了:', choices.length, '個の選択肢');
     }
     
     // 手書き風エフェクト
