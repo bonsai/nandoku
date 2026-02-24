@@ -2,6 +2,7 @@
 
 class NANDOKUGame {
     constructor() {
+        console.log('NANDOKUGame コンストラクタ開始');
         this.currentScreen = 'start';
         this.difficulty = 'easy';
         this.currentQuestion = 0;
@@ -23,6 +24,7 @@ class NANDOKUGame {
         
         // 統計を更新
         this.updateStats();
+        console.log('NANDOKUGame コンストラクタ完了');
     }
     
     // イベントリスナーの初期化
@@ -36,43 +38,64 @@ class NANDOKUGame {
         });
         
         // 回答送信
-        document.getElementById('submit-btn').addEventListener('click', () => {
-            this.checkAnswer();
-        });
+        const submitBtn = document.getElementById('submit-btn');
+        if (submitBtn) {
+            submitBtn.addEventListener('click', () => {
+                this.checkAnswer();
+            });
+        }
         
         // Enterキーで回答
-        document.getElementById('answer-input').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                this.checkAnswer();
-            }
-        });
+        const answerInput = document.getElementById('answer-input');
+        if (answerInput) {
+            answerInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    this.checkAnswer();
+                }
+            });
+        }
         
         // ヒントボタン
-        document.getElementById('hint-btn').addEventListener('click', () => {
-            this.showHint();
-        });
+        const hintBtn = document.getElementById('hint-btn');
+        if (hintBtn) {
+            hintBtn.addEventListener('click', () => {
+                this.showHint();
+            });
+        }
         
         // 選択肢クリック
-        document.getElementById('choices').addEventListener('click', (e) => {
-            if (e.target.classList.contains('choice-btn')) {
-                document.getElementById('answer-input').value = e.target.textContent;
-                this.checkAnswer();
-            }
-        });
+        const choicesContainer = document.getElementById('choices');
+        if (choicesContainer) {
+            choicesContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('choice-btn')) {
+                    // 直接回答をチェック（inputフィールドを使わない）
+                    this.checkAnswer(e.target.textContent);
+                }
+            });
+        }
         
         // 結果画面ボタン
-        document.getElementById('retry-btn').addEventListener('click', () => {
-            this.startGame();
-        });
+        const retryBtn = document.getElementById('retry-btn');
+        if (retryBtn) {
+            retryBtn.addEventListener('click', () => {
+                this.startGame();
+            });
+        }
         
-        document.getElementById('home-btn').addEventListener('click', () => {
-            this.showScreen('start');
-        });
+        const homeBtn = document.getElementById('home-btn');
+        if (homeBtn) {
+            homeBtn.addEventListener('click', () => {
+                this.showScreen('start');
+            });
+        }
         
         // 履歴画面
-        document.getElementById('back-btn').addEventListener('click', () => {
-            this.showScreen('start');
-        });
+        const backBtn = document.getElementById('back-btn');
+        if (backBtn) {
+            backBtn.addEventListener('click', () => {
+                this.showScreen('start');
+            });
+        }
     }
     
     // 画面切り替え
@@ -98,6 +121,7 @@ class NANDOKUGame {
     
     // ゲーム開始
     startGame() {
+        console.log('ゲーム開始 - 難易度:', this.difficulty);
         this.currentQuestion = 0;
         this.score = 0;
         this.correctCount = 0;
@@ -106,17 +130,23 @@ class NANDOKUGame {
         
         // データ読み込み
         this.loadData().then(() => {
+            console.log('データ読み込み完了 - 問題数:', this.questions.length);
             this.showScreen('quiz');
             this.showQuestion();
+        }).catch(error => {
+            console.error('データ読み込みエラー:', error);
         });
     }
     
     // データ読み込み
     async loadData() {
+        console.log('データ読み込み開始 - 難易度:', this.difficulty);
         try {
             const response = await fetch(`data/${this.difficulty}.json`);
             if (!response.ok) throw new Error('Failed to fetch data');
             this.questions = await response.json();
+            
+            console.log('データ読み込み成功 - 問題数:', this.questions.length);
             
             // 問題数を調整
             if (this.questions.length < this.totalQuestions) {
@@ -130,6 +160,7 @@ class NANDOKUGame {
             console.error('Error loading data:', error);
             // フォールバックデータ
             this.questions = this.generateFallbackData();
+            console.log('フォールバックデータ使用 - 問題数:', this.questions.length);
         }
     }
     
@@ -172,31 +203,57 @@ class NANDOKUGame {
         this.hintUsed = false;
         this.timeLeft = this.getTimeLimit();
         
-        // UI更新
-        document.getElementById('current-question').textContent = this.currentQuestion + 1;
-        document.getElementById('total-questions').textContent = this.totalQuestions;
-        document.getElementById('score').textContent = this.score;
-        document.getElementById('kanji').textContent = this.currentKanji.kanji;
-        document.getElementById('answer-input').value = '';
-        document.getElementById('answer-input').focus();
+        // UI更新（要素が存在する場合のみ）
+        const currentQuestionEl = document.getElementById('current-question');
+        if (currentQuestionEl) currentQuestionEl.textContent = this.currentQuestion + 1;
+        
+        const totalQuestionsEl = document.getElementById('total-questions');
+        if (totalQuestionsEl) totalQuestionsEl.textContent = this.totalQuestions;
+        
+        const scoreEl = document.getElementById('score');
+        if (scoreEl) scoreEl.textContent = this.score;
+        
+        const kanjiEl = document.getElementById('kanji');
+        if (kanjiEl) kanjiEl.textContent = this.currentKanji.kanji;
+        
+        // 入力フィールドの処理（存在する場合のみ）
+        const answerInput = document.getElementById('answer-input');
+        if (answerInput) {
+            answerInput.value = '';
+            answerInput.focus();
+        }
         
         // クイズモード表示
         const quizTypeLabel = document.getElementById('quiz-type-label');
-        if (this.currentKanji.quizType === 'meaning') {
-            quizTypeLabel.textContent = '意味を答えてください';
-        } else {
-            quizTypeLabel.textContent = '読み方を答えてください';
+        if (quizTypeLabel) {
+            if (this.currentKanji.quizType === 'meaning') {
+                quizTypeLabel.textContent = '意味を答えてください';
+            } else {
+                quizTypeLabel.textContent = '読み方を答えてください';
+            }
         }
         
-        // ヒントリセット
-        document.getElementById('hint-text').classList.add('hidden');
-        document.getElementById('hint-btn').classList.remove('hidden');
+        // ヒントリセット（要素が存在する場合のみ）
+        const hintText = document.getElementById('hint-text');
+        if (hintText) hintText.classList.add('hidden');
+        
+        const hintBtn = document.getElementById('hint-btn');
+        if (hintBtn) hintBtn.classList.remove('hidden');
         
         // フィードバック非表示
-        document.getElementById('feedback').classList.add('hidden');
+        const feedback = document.getElementById('feedback');
+        if (feedback) feedback.classList.add('hidden');
         
-        // 選択肢生成
-        this.generateChoices();
+        // 入力フィールドと選択肢の表示切り替え
+        const answerSection = document.querySelector('.answer-section');
+        const choicesContainer = document.getElementById('choices');
+        
+        // すべての難易度で四択モードを使用
+        if (answerSection) answerSection.style.display = 'none';
+        if (choicesContainer) {
+            choicesContainer.style.display = 'grid';
+            this.generateChoices();
+        }
         
         // 手書き風エフェクト適用
         this.applyHandwrittenEffect();
@@ -219,28 +276,53 @@ class NANDOKUGame {
     
     // 選択肢生成
     generateChoices() {
-        const choicesContainer = document.getElementById('choices');
+        try {
+            const choicesContainer = document.getElementById('choices');
+            
+            // コンテナが存在しない場合はエラーを投げる
+            if (!choicesContainer) {
+                throw new Error('選択肢コンテナが見つかりません');
+            }
+            
+            // コンテナをクリアして表示
+            choicesContainer.innerHTML = '';
+            choicesContainer.style.display = 'grid';
+            
+            // 正解を含める（デフォルトは読み方、中国語モードの場合は意味）
+            let correctAnswer;
+            if (this.currentKanji.quizType === 'meaning' || this.difficulty === 'chinese') {
+                correctAnswer = this.currentKanji.meaning;
+            } else {
+                correctAnswer = this.currentKanji.reading;
+            }
+            
+            const choices = [correctAnswer];
+            
+            // 同じ難易度からダミー選択肢を追加
+            const data = this.questions.filter(q => q.kanji !== this.currentKanji.kanji);
         
-        // コンテナをクリアして表示
-        choicesContainer.innerHTML = '';
-        choicesContainer.style.display = 'grid';
-        
-        // 正解を含める
-        let correctAnswer;
-        if (this.currentKanji.quizType === 'meaning') {
-            correctAnswer = this.currentKanji.meaning;
-        } else {
-            correctAnswer = this.currentKanji.reading;
+        // 十分なダミー選択肢がない場合はフォールバックデータを使用
+        let otherAnswers = [];
+        if (data.length >= 3) {
+            otherAnswers = data
+                .map(q => (q.quizType === 'meaning' || this.difficulty === 'chinese') ? q.meaning : q.reading)
+                .filter(answer => answer && answer !== correctAnswer)
+                .sort(() => Math.random() - 0.5)
+                .slice(0, 3);
         }
         
-        const choices = [correctAnswer];
-        
-        // 同じ難易度からダミー選択肢を追加
-        const data = this.questions.filter(q => q.kanji !== this.currentKanji.kanji);
-        const otherAnswers = data
-            .map(q => q.quizType === 'meaning' ? q.meaning : q.reading)
-            .sort(() => Math.random() - 0.5)
-            .slice(0, 3);
+        // 十分な選択肢がない場合はフォールバック
+        while (otherAnswers.length < 3) {
+            const fallbackAnswers = [
+                'さくら', 'やまだ', 'たなか', 'すずき', 'たけだ',
+                'いち', 'に', 'さん', 'よん', 'ご',
+                'あめ', 'くも', 'ひかり', 'みず', 'き'
+            ];
+            const randomAnswer = fallbackAnswers[Math.floor(Math.random() * fallbackAnswers.length)];
+            if (!otherAnswers.includes(randomAnswer) && randomAnswer !== correctAnswer) {
+                otherAnswers.push(randomAnswer);
+            }
+        }
         
         choices.push(...otherAnswers);
         
@@ -257,6 +339,28 @@ class NANDOKUGame {
         });
         
         console.log('選択肢生成完了:', choices.length, '個の選択肢');
+        console.log('現在の漢字:', this.currentKanji);
+        console.log('正解:', correctAnswer);
+        console.log('選択肢:', choices);
+        console.log('難易度:', this.difficulty);
+        console.log('クイズモード:', this.currentKanji.quizType);
+        
+        } catch (error) {
+            console.error('選択肢生成エラー:', error);
+            // エラー時のフォールバック選択肢
+            const fallbackChoices = ['さくら', 'やまだ', 'たなか', 'すずき'];
+            const choicesContainer = document.getElementById('choices');
+            choicesContainer.innerHTML = '';
+            choicesContainer.style.display = 'grid';
+            
+            fallbackChoices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.textContent = choice;
+                btn.style.display = 'block';
+                choicesContainer.appendChild(btn);
+            });
+        }
     }
     
     // 手書き風エフェクト
@@ -329,16 +433,18 @@ class NANDOKUGame {
     }
     
     // 回答チェック
-    checkAnswer() {
-        const answer = document.getElementById('answer-input').value.trim();
-        
-        if (!answer) return;
+    checkAnswer(answer = null) {
+        // 引数がない場合はinputフィールドから取得（後方互換性）
+        if (!answer) {
+            answer = document.getElementById('answer-input').value.trim();
+            if (!answer) return;
+        }
         
         this.stopTimer();
         
         // 正解判定
         let isCorrect = false;
-        if (this.currentKanji.quizType === 'meaning') {
+        if (this.currentKanji.quizType === 'meaning' || this.difficulty === 'chinese') {
             isCorrect = answer === this.currentKanji.meaning;
         } else {
             isCorrect = this.checkReading(answer, this.currentKanji.reading);
@@ -412,6 +518,20 @@ class NANDOKUGame {
         feedback.classList.add(isCorrect ? 'correct' : 'wrong');
         
         feedbackText.textContent = message;
+        
+        // 選択肢ボタンのハイライト
+        const choiceButtons = document.querySelectorAll('.choice-btn');
+        const correctAnswer = this.currentKanji.quizType === 'meaning' || this.difficulty === 'chinese' 
+            ? this.currentKanji.meaning 
+            : this.currentKanji.reading;
+        
+        choiceButtons.forEach(btn => {
+            if (btn.textContent === correctAnswer) {
+                btn.classList.add('correct');
+            } else if (!isCorrect && btn.classList.contains('choice-btn')) {
+                btn.classList.add('wrong');
+            }
+        });
         
         // 漢字情報を表示
         if (!isCorrect || true) { // 常に情報を表示
@@ -553,5 +673,25 @@ class NANDOKUGame {
 
 // ゲーム初期化
 document.addEventListener('DOMContentLoaded', () => {
-    window.game = new NANDOKUGame();
+    console.log('DOMContentLoaded - ゲーム初期化開始');
+    try {
+        window.game = new NANDOKUGame();
+        console.log('ゲーム初期化完了');
+        
+        // テスト関数
+        window.testFourChoice = function() {
+            console.log('四択テスト開始');
+            if (window.game) {
+                window.game.difficulty = 'easy';
+                window.game.startGame();
+                console.log('ゲーム開始完了 - 四択が表示されるか確認してください');
+            } else {
+                console.error('ゲームオブジェクトが見つかりません');
+            }
+        };
+        
+        console.log('テスト関数 testFourChoice() が利用可能です');
+    } catch (error) {
+        console.error('ゲーム初期化エラー:', error);
+    }
 });

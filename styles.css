@@ -269,6 +269,11 @@ body {
     margin-bottom: 20px;
 }
 
+.answer-section {
+    text-align: center;
+    margin: 20px 0;
+}
+
 #answer-input {
     padding: 15px 20px;
     font-size: 1.2rem;
